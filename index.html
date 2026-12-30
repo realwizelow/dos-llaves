@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dos Llaves — escape room cooperativo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/g3d.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TÍTULO / MENÚ ============ -->
+  <section class="screen on" id="scr-title">
+    <div class="tbg"></div>
+    <div class="tveil"></div>
+    <div class="tinner">
+      <p class="kicker">Escape room cooperativo · 2 jugadores</p>
+      <h1>DOS<span>LLAVES</span></h1>
+      <p class="lead">Villa Aldana, 1957. Una casa que no suelta a quien entra solo.<br>Dentro hay zombis, láseres y una pieza de oro. <b>Nadie sale sin el otro.</b></p>
+      <button class="btn primary" id="btnCreate">Crear sala</button>
+      <div class="joinrow">
+        <input id="inCode" maxlength="4" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <button class="btn" id="btnJoin">Unirse</button>
+      </div>
+      <p class="err" id="joinErr"></p>
+      <button class="btn ghost" id="btnHow">Cómo se juega</button>
+      <p class="fine">Se juega en el móvil, los dos a la vez. Sonido recomendado.</p>
+    </div>
+  </section>
+
+  <!-- ============ SALA DE ESPERA ============ -->
+  <section class="screen" id="scr-lobby">
+    <div class="linner">
+      <p class="kicker" id="lobbyRole">Sala creada</p>
+      <h2>Pásale este código</h2>
+      <div class="codebig" id="lobbyCode">----</div>
+      <div class="linkrow">
+        <input id="shareLink" readonly>
+        <button class="btn small" id="btnCopy">Copiar</button>
+      </div>
+      <button class="btn primary" id="btnShare">Compartir enlace</button>
+      <p class="pulse"><i class="dot"></i><span id="lobbyStatus">Esperando a que entre tu pareja…</span></p>
+      <button class="btn ghost" id="btnLeave">Volver</button>
+    </div>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section class="screen" id="scr-game">
+    <div id="cv"></div>
+
+    <div id="hud">
+      <div class="who" id="hudA"><span class="av a"></span><div><b>Luz</b><i class="bar"><u></u></i></div></div>
+      <div class="mid"><span id="roomName">El Recibidor</span><b id="scoreTxt">0</b><span id="timeTxt">15:00</span></div>
+      <div class="who me" id="hudB"><span class="av b"></span><div><b>Sombra</b><i class="bar"><u></u></i></div></div>
+    </div>
+    <div id="obj"></div>
+    <div id="toasts"></div>
+
+    <div id="stick"><i></i></div>
+    <div id="pads">
+      <button id="btnAct" class="padbtn act">ACCIÓN</button>
+      <button id="btnShoot" class="padbtn shoot"><span>DISPARAR</span><i id="ammo">12</i></button>
+    </div>
+    <p id="hint"></p>
+    <div id="craft" class="hidden">FABRICAR PALANCA</div>
+  </section>
+
+  <!-- ============ FIN ============ -->
+  <section class="screen" id="scr-end">
+    <div class="einner">
+      <p class="kicker" id="endKick">Fin</p>
+      <h2 id="endTitle">Habéis salido</h2>
+      <div class="endscores">
+        <div><b id="endScore">0</b><span>Puntuación</span></div>
+        <div><b id="endTime">0:00</b><span>Tiempo</span></div>
+        <div><b id="endKills">0</b><span>Zombis</span></div>
+        <div><b id="endItems">0</b><span>Objetos</span></div>
+      </div>
+      <p id="endText"></p>
+      <button class="btn primary" id="btnAgain">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <div id="ov"><div id="sheet"></div></div>
+</div>
+
+<script>
+  window.__errs = [];
+  function __showErr(msg){
+    window.__errs.push(msg);
+    var d = document.getElementById('errs');
+    if(!d){ d = document.createElement('pre'); d.id='errs'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;color:#ff6;background:#000;font:10px monospace;max-width:100%;white-space:pre-wrap;margin:0;padding:3px'; document.body.appendChild(d); }
+    d.textContent = window.__errs.join('\n');
+  }
+  window.addEventListener('error', function(e){ __showErr('ERR ' + (e.message||'') + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno + ':' + e.colno); });
+  window.addEventListener('unhandledrejection', function(e){ __showErr('REJ ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+  if (location.search.indexOf('test=1') >= 0) {
+    // registra también los console.error
+    var _ce = console.error.bind(console);
+    console.error = function(){ __showErr('CONSOLE ' + Array.from(arguments).join(' ')); _ce.apply(null, arguments); };
+  }
+  if (location.search.indexOf('probe=1') >= 0) {
+    setTimeout(function(){
+      var r = document.getElementById('btnCreate').getBoundingClientRect();
+      document.title = 'W=' + innerWidth + ' btn=' + Math.round(r.left) + '-' + Math.round(r.right);
+    }, 600);
+  }
+</script>
+<script src="js/content.js"></script>
+<script src="js/content3d.js"></script>
+<script src="js/audio.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="js/net.js"></script>
+<script src="js/bundle.js"></script>
+</body>
+</html>
