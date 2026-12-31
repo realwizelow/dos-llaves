@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Dos Llaves — escape room cooperativo</title>
+<title>La aventura de Lucía y Yousef · Villa Aldana</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05070a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="css/g3d.css">
+<link rel="stylesheet" href="css/g3d.css?v=aldana4">
 </head>
 <body>
 <div id="app">
@@ -17,23 +17,23 @@
     <div class="tbg"></div>
     <div class="tveil"></div>
     <div class="tinner">
-      <p class="kicker">Escape room cooperativo · 2 jugadores</p>
-      <h1>DOS<span>LLAVES</span></h1>
-      <p class="lead">Villa Aldana, 1957. Una casa que no suelta a quien entra solo.<br>Dentro hay zombis, láseres y una pieza de oro. <b>Nadie sale sin el otro.</b></p>
+      <p class="kicker">Villa Aldana &nbsp; ◆ &nbsp; 1957</p>
+      <h1>La aventura de <span>Lucía <em>y</em> Yousef</span></h1>
+      <p class="lead">Dos pistas. Una reliquia de oro. Tenéis <b>15 minutos</b> para escapar juntos de la mansión.</p>
       <button class="btn primary" id="btnCreate">Crear sala</button>
       <div class="joinrow">
-        <input id="inCode" maxlength="4" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <input id="inCode" maxlength="4" aria-label="Código de sala de cuatro letras" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off" spellcheck="false">
         <button class="btn" id="btnJoin">Unirse</button>
       </div>
-      <p class="err" id="joinErr"></p>
+      <p role="status" class="err" id="joinErr"></p>
       <button class="btn ghost" id="btnHow">Cómo se juega</button>
-      <p class="fine">Se juega en el móvil, los dos a la vez. Sonido recomendado.</p>
+      <p class="fine">Cooperativo online &nbsp; ◆ &nbsp; 2 jugadores &nbsp; ◆ &nbsp; Móvil y PC</p>
     </div>
   </section>
 
   <!-- ============ SALA DE ESPERA ============ -->
   <section class="screen" id="scr-lobby">
-    <div class="linner">
+    <div class="linner"><div class="duo"><span><img src="assets/img/lucia.webp?v=4" alt="">Lucía</span><em>◆</em><span><img src="assets/img/yousef.webp" alt="">Yousef</span></div>
       <p class="kicker" id="lobbyRole">Sala creada</p>
       <h2>Pásale este código</h2>
       <div class="codebig" id="lobbyCode">----</div>
@@ -52,11 +52,13 @@
     <div id="cv"></div>
 
     <div id="hud">
-      <div class="who" id="hudA"><span class="av a"></span><div><b>Luz</b><i class="bar"><u></u></i></div></div>
+      <div class="who" id="hudA"><span class="av a"></span><div><b>Lucía</b><i class="bar"><u></u></i></div></div>
       <div class="mid"><span id="roomName">El Recibidor</span><b id="scoreTxt">0</b><span id="timeTxt">15:00</span></div>
-      <div class="who me" id="hudB"><span class="av b"></span><div><b>Sombra</b><i class="bar"><u></u></i></div></div>
+      <div class="who me" id="hudB"><span class="av b"></span><div><b>Yousef</b><i class="bar"><u></u></i></div></div>
     </div>
     <div id="obj"></div>
+    <div id="tools"><button id="journal">Diario</button><button id="audio">Sonido ✓</button></div>
+    <div id="controls">WASD · Mover &nbsp; E · Acción &nbsp; Espacio · Disparar</div>
     <div id="toasts"></div>
 
     <div id="stick"><i></i></div>
@@ -65,12 +67,12 @@
       <button id="btnShoot" class="padbtn shoot"><span>DISPARAR</span><i id="ammo">12</i></button>
     </div>
     <p id="hint"></p>
-    <div id="craft" class="hidden">FABRICAR PALANCA</div>
+    <button id="craft" class="hidden">FABRICAR PALANCA</button>
   </section>
 
   <!-- ============ FIN ============ -->
   <section class="screen" id="scr-end">
-    <div class="einner">
+    <div class="einner"><div class="duo"><span><img src="assets/img/lucia.webp?v=4" alt="">Lucía</span><em>◆</em><span><img src="assets/img/yousef.webp" alt="">Yousef</span></div>
       <p class="kicker" id="endKick">Fin</p>
       <h2 id="endTitle">Habéis salido</h2>
       <div class="endscores">
@@ -109,11 +111,11 @@
     }, 600);
   }
 </script>
-<script src="js/content.js"></script>
-<script src="js/content3d.js"></script>
+
+<script src="js/content3d.js?v=aldana2"></script>
 <script src="js/audio.js"></script>
 <script src="vendor/peerjs.min.js"></script>
 <script src="js/net.js"></script>
-<script src="js/bundle.js"></script>
+<script src="js/bundle.js?v=aldana5"></script>
 </body>
 </html>
